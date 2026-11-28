@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>காதை மூடிக் கேட்கவும்! — Lip Reader Challenge</title>
+    <meta name="description" content="Festive Indian Carnival / Mela themed offline Timer & Leaderboard web app for the Tamil Lip Reader Challenge.">
+    <style>
+        :root {
+            --navy-deep: #070b1e;
+            --navy-card: #111936;
+            --navy-elevated: #1a254d;
+            --gold: #fbbf24;
+            --gold-bright: #fde047;
+            --amber: #f59e0b;
+            --marigold: #f97316;
+            --crimson: #dc2626;
+            --crimson-bright: #ef4444;
+            --emerald: #10b981;
+            --emerald-dark: #059669;
+            --cream: #fffbeb;
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1;
+            --border-gold: rgba(251, 191, 36, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Tamil', 'Latha', 'Tamil Sangam MN', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(249, 115, 22, 0.22), transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(220, 38, 38, 0.22), transparent 42%),
+                radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.14), transparent 50%),
+                linear-gradient(160deg, #060919 0%, #0d1430 50%, #150e28 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Festive Carnival Marquee Bulbs Strip */
+        .carnival-bulbs {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 10px;
+            background: linear-gradient(90deg, #7f1d1d, #991b1b, #b45309, #991b1b, #7f1d1d);
+            border-bottom: 2px solid var(--gold);
+            overflow: hidden;
+        }
+        .bulb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold-bright);
+            box-shadow: 0 0 10px var(--gold-bright), 0 0 18px var(--marigold);
+            animation: bulbTwinkle 1.6s infinite alternate;
+        }
+        .bulb:nth-child(2n) {
+            background: #ffedd5;
+            animation-delay: 0.4s;
+        }
+        .bulb:nth-child(3n) {
+            background: #fca5a5;
+            box-shadow: 0 0 10px #ef4444, 0 0 18px #dc2626;
+            animation-delay: 0.8s;
+        }
+        @keyframes bulbTwinkle {
+            0% { opacity: 0.45; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.12); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, rgba(17, 25, 54, 0.96) 0%, rgba(11, 16, 38, 0.92) 100%);
+            border-bottom: 3px solid var(--amber);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .header-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: var(--navy-elevated);
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            color: var(--gold-bright);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .home-btn:hover {
+            background: #25346b;
+            transform: translateY(-2px);
+        }
+
+        .title-block h1 {
+            font-size: clamp(1.4rem, 3.2vw, 2.35rem);
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            background: linear-gradient(90deg, #fde047 0%, #fbbf24 45%, #fb923c 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 18px rgba(251, 191, 36, 0.25);
+            line-height: 1.2;
+        }
+        .title-block p {
+            font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+            color: #fed7aa;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .util-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border-radius: 14px;
+            border: 2px solid var(--border-gold);
+            background: linear-gradient(180deg, #1e2c5c 0%, #131c3d 100%);
+            color: var(--cream);
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+        }
+        .util-btn:hover {
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+        .util-btn:active {
+            transform: scale(0.96);
+        }
+        .util-btn.sound-off {
+            border-color: rgba(239, 68, 68, 0.6);
+            color: #fca5a5;
+        }
+
+        /* NO SHOUTING Warning Sub-banner */
+        .no-shouting-banner {
+            background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #991b1b 100%);
+            border-bottom: 2px solid var(--gold);
+            color: #fff;
+            text-align: center;
+            padding: 9px 16px;
+            font-weight: 900;
+            font-size: clamp(0.95rem, 2vw, 1.2rem);
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s ease, transform 0.1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .no-shouting-banner:hover,
+        .no-shouting-banner.flash-alert {
+            animation: sirenFlash 0.35s ease-in-out 3;
+            background: linear-gradient(90deg, #ef4444 0%, #f97316 50%, #ef4444 100%);
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.85);
+        }
+        @keyframes sirenFlash {
+            0%, 100% { background-color: #dc2626; transform: scale(1); }
+            50% { background-color: #ff0000; transform: scale(1.015); box-shadow: 0 0 36px rgba(255, 0, 0, 0.95); }
+        }
+
+        /* Main Layout: Big Timer Stage + Live Leaderboard */
+        main {
+            flex: 1;
+            max-width: 1320px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 18px 24px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: linear-gradient(180deg, rgba(22, 32, 68, 0.92) 0%, rgba(13, 20, 46, 0.96) 100%);
+            border: 2px solid var(--border-gold);
+            border-radius: 26px;
+            padding: 22px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            position: relative;
+        }
+
+        .panel-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .panel-title h2 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ================= TIMER PANEL ================= */
+        .timer-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .preset-btn {
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--cream);
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .preset-btn:hover {
+            border-color: var(--gold);
+            background: rgba(245, 158, 11, 0.18);
+        }
+        .preset-btn.active {
+            background: linear-gradient(135deg, var(--amber), var(--marigold));
+            color: #111827;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+        }
+        .adjust-btn {
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 2px solid rgba(249, 115, 22, 0.5);
+            background: rgba(249, 115, 22, 0.15);
+            color: #fdba74;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.1s ease, background 0.15s ease;
+        }
+        .adjust-btn:hover {
+            background: rgba(249, 115, 22, 0.3);
+        }
+        .adjust-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Big Circular Timer */
+        .clock-wrapper {
+            position: relative;
+            width: min(350px, 78vw);
+            height: min(350px, 78vw);
+            margin: 8px auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .clock-svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 0 22px rgba(251, 191, 36, 0.3));
+        }
+
+        .clock-bg-ring {
+            fill: rgba(7, 11, 30, 0.85);
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 16;
+        }
+
+        .clock-progress-ring {
+            fill: none;
+            stroke: url(#goldGradient);
+            stroke-width: 16;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.12s linear, stroke 0.3s ease;
+        }
+
+        .clock-wrapper.urgent .clock-svg {
+            filter: drop-shadow(0 0 28px rgba(239, 68, 68, 0.9));
+            animation: urgentPulse 0.65s infinite alternate;
+        }
+        @keyframes urgentPulse {
+            0% { transform: rotate(-90deg) scale(1); }
+            100% { transform: rotate(-90deg) scale(1.03); }
+        }
+
+        .clock-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .clock-digits {
+            font-size: clamp(3.8rem, 9vw, 5.4rem);
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.03em;
+            color: var(--gold-bright);
+            text-shadow: 0 4px 22px rgba(251, 191, 36, 0.5);
+            line-height: 1;
+        }
+        .clock-wrapper.urgent .clock-digits {
+            color: #fca5a5;
+            text-shadow: 0 0 26px rgba(239, 68, 68, 0.95);
+        }
+
+        .clock-status-pill {
+            margin-top: 10px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            background: rgba(251, 191, 36, 0.15);
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            color: #fde68a;
+        }
+
+        /* Tick Toggle */
+        .tick-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+        .tick-toggle-row label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: rgba(15, 23, 42, 0.65);
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .tick-toggle-row input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--amber);
+            cursor: pointer;
+        }
+
+        /* Big Tactile Timer Controls */
+        .timer-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .ctrl-btn {
+            padding: 16px 10px;
+            border-radius: 18px;
+            border: none;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        .ctrl-btn .icon {
+            font-size: 1.7rem;
+        }
+        .ctrl-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+        }
+        .ctrl-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+        .ctrl-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+            border: 2px solid #6ee7b7;
+        }
+        .btn-pause {
+            background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+            color: #111827;
+            border: 2px solid #fde047;
+        }
+        .btn-reset {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            color: #fff;
+            border: 2px solid #fca5a5;
+        }
+
+        /* ================= LIVE SCORE KEEPER DOCK ================= */
+        .score-dock {
+            margin-top: 20px;
+            background: linear-gradient(90deg, #1b1038 0%, #27164c 50%, #1b1038 100%);
+            border: 3px solid var(--gold);
+            border-radius: 22px;
+            padding: 18px 20px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(251, 191, 36, 0.2);
+        }
+
+        .score-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .score-label-group h3 {
+            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-weight: 900;
+            color: var(--gold-bright);
+        }
+        .score-label-group p {
+            font-size: 0.85rem;
+            color: #fed7aa;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        .score-stepper {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .step-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease, filter 0.15s ease, opacity 0.2s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+        .step-btn.plus {
+            background: linear-gradient(135deg, #10b981, #047857);
+            border-color: #6ee7b7;
+            width: 76px;
+        }
+        .step-btn:hover:not(:disabled) {
+            filter: brightness(1.12);
+        }
+        .step-btn:active:not(:disabled) {
+            transform: scale(0.92);
+        }
+        .step-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .score-readout {
+            min-width: 112px;
+            text-align: center;
+            background: rgba(7, 11, 30, 0.92);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 8px 14px;
+        }
+        .score-readout .big-num {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--gold-bright);
+            line-height: 1;
+        }
+        .score-readout .max-num {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 800;
+        }
+
+        /* 5 Visual Star/Slot Indicators */
+        .word-stars-bar {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .word-star-slot {
+            padding: 10px 6px;
+            border-radius: 14px;
+            border: 2px dashed rgba(251, 191, 36, 0.35);
+            background: rgba(7, 11, 30, 0.6);
+            text-align: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.45);
+            transition: all 0.2s ease;
+        }
+        .word-star-slot.found {
+            border-style: solid;
+            border-color: #34d399;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(5, 150, 105, 0.45));
+            color: #ecfdf5;
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+            transform: scale(1.03);
+        }
+
+        /* ================= LEADERBOARD PANEL ================= */
+        .leaderboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 540px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .team-row {
+            display: grid;
+            grid-template-columns: 42px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            background: rgba(7, 11, 30, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 16px;
+            padding: 12px 14px;
+            transition: transform 0.15s ease;
+        }
+        .team-row.top-1 {
+            border: 2px solid var(--gold-bright);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(7, 11, 30, 0.88));
+        }
+        .team-rank {
+            font-size: 1.45rem;
+            font-weight: 900;
+            text-align: center;
+        }
+        .team-name {
+            font-weight: 900;
+            color: #fff;
+            font-size: 1.05rem;
+        }
+        .team-meta {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            margin-top: 2px;
+        }
+        .team-score-pill {
+            background: linear-gradient(135deg, var(--amber), var(--marigold));
+            color: #111827;
+            font-weight: 900;
+            padding: 7px 12px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+        .team-time-sub {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 800;
+            color: #451a03;
+        }
+
+        .leaderboard-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= MODALS & SLIDE DRAWER ================= */
+        .overlay-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 22, 0.86);
+            backdrop-filter: blur(8px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .overlay-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #162044 0%, #0d1430 100%);
+            border: 3px solid var(--gold);
+            border-radius: 28px;
+            padding: 28px;
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+            animation: popUp 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popUp {
+            from { opacity: 0; transform: scale(0.9) translateY(16px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .close-x {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            background: rgba(15, 23, 42, 0.85);
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+        .close-x:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        /* Rules Slide-Over Drawer */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 22, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 70;
+            display: none;
+            justify-content: flex-end;
+        }
+        .drawer-backdrop.open {
+            display: flex;
+        }
+        .drawer-panel {
+            width: min(440px, 92vw);
+            height: 100%;
+            background: linear-gradient(180deg, #162044 0%, #0b1026 100%);
+            border-left: 3px solid var(--gold);
+            padding: 28px 24px;
+            overflow-y: auto;
+            box-shadow: -16px 0 40px rgba(0, 0, 0, 0.65);
+            animation: slideInRight 0.25s ease-out;
+            position: relative;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .rule-item {
+            background: rgba(7, 11, 30, 0.75);
+            border: 2px solid rgba(251, 191, 36, 0.35);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .rule-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        .rule-item h4 {
+            color: var(--gold-bright);
+            font-size: 1.05rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+        .rule-item p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        /* TIME'S UP / COMPLETE Overlay */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 65;
+        }
+        .timesup-title {
+            font-size: clamp(1.9rem, 5vw, 2.8rem);
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(90deg, #fde047, #f97316, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 6px;
+        }
+        .timesup-sub {
+            text-align: center;
+            color: #fed7aa;
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 2px solid rgba(251, 191, 36, 0.45);
+            background: rgba(7, 11, 30, 0.95);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--gold-bright);
+        }
+
+        .next-card-btn {
+            padding: 10px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--gold);
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #111827;
+            font-weight: 900;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+        }
+        .next-card-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Festive Carnival Marquee Bulbs -->
+    <div class="carnival-bulbs" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-inner">
+            <div class="brand-group">
+                <a href="index.html" class="home-btn" title="Back to Tamil Games">
+                    <span>⬅️</span> <span>முகப்பு</span>
+                </a>
+                <div class="title-block">
+                    <h1>🎪 காதை மூடிக் கேட்கவும்! 🎧</h1>
+                    <p>Close Your Ears and Listen! • Lip Reader Challenge</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="sound-toggle-btn" class="util-btn" onclick="toggleSound()" title="Toggle Sound Effects">
+                    <span id="sound-icon">🔊</span> <span id="sound-label">ஒலி: ON</span>
+                </button>
+                <button class="util-btn" onclick="openRulesDrawer()">
+                    <span>📜</span> <span>விதிகள் (Rules)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Playful NO SHOUTING Sub-banner -->
+        <div id="no-shouting-banner" class="no-shouting-banner" onclick="triggerShoutingWarning()" title="Click to flash warning!">
+            <span>🚨</span>
+            <span>NO SHOUTING! 🤫 / சத்தம் போடாதே! — மெதுவாகப் பேசுங்கள்!</span>
+            <span>🚨</span>
+        </div>
+    </header>
+
+    <!-- Main Arcade Booth Area -->
+    <main>
+        <!-- LEFT / MAIN STAGE: GAME TIMER + LIVE FOUND WORD COUNTER -->
+        <section class="panel">
+            <div class="panel-title">
+                <h2>⏱️ விளையாட்டு கடிகாரம் (Game Timer)</h2>
+            </div>
+
+            <!-- Presets & +/- 10s -->
+            <div class="timer-presets">
+                <button id="preset-60" class="preset-btn active" onclick="setPresetTime(60)">
+                    1 நிமிடம் / 1 Min
+                </button>
+                <button id="preset-90" class="preset-btn" onclick="setPresetTime(90)">
+                    90 நொடிகள் / 90 Sec
+                </button>
+                <button class="adjust-btn" onclick="adjustTime(-10)">-10s</button>
+                <button class="adjust-btn" onclick="adjustTime(10)">+10s</button>
+            </div>
+
+            <!-- Big Circular Progress Timer -->
+            <div id="clock-wrapper" class="clock-wrapper">
+                <svg class="clock-svg" viewBox="0 0 260 260">
+                    <defs>
+                        <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fde047" />
+                            <stop offset="50%" stop-color="#f59e0b" />
+                            <stop offset="100%" stop-color="#f97316" />
+                        </linearGradient>
+                        <linearGradient id="crimsonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fca5a5" />
+                            <stop offset="50%" stop-color="#ef4444" />
+                            <stop offset="100%" stop-color="#dc2626" />
+                        </linearGradient>
+                    </defs>
+                    <circle class="clock-bg-ring" cx="130" cy="130" r="112"></circle>
+                    <circle id="progress-ring" class="clock-progress-ring" cx="130" cy="130" r="112"></circle>
+                </svg>
+                <div class="clock-center">
+                    <div id="clock-digits" class="clock-digits">01:00</div>
+                    <div id="clock-status-pill" class="clock-status-pill">தயார் • READY</div>
+                </div>
+            </div>
+
+            <!-- Last 10s Tick Toggle -->
+            <div class="tick-toggle-row">
+                <label>
+                    <input type="checkbox" id="tick-toggle" checked onchange="playClick()">
+                    <span>⏰ கடைசி 10 நொடி டிக்-டிக் ஒலி (Last 10s Ticking)</span>
+                </label>
+            </div>
+
+            <!-- Start / Pause / Reset Controls -->
+            <div class="timer-controls">
+                <button id="btn-start" class="ctrl-btn btn-start" onclick="startTimer()">
+                    <span class="icon">▶️</span>
+                    <span>தொடங்கு / Start</span>
+                </button>
+                <button id="btn-pause" class="ctrl-btn btn-pause" onclick="pauseTimer()" disabled>
+                    <span class="icon">⏸️</span>
+                    <span>நிறுத்து / Pause</span>
+                </button>
+                <button id="btn-reset" class="ctrl-btn btn-reset" onclick="resetTimer()">
+                    <span class="icon">🔄</span>
+                    <span>மீட்டமை / Reset</span>
+                </button>
+            </div>
+
+            <!-- LIVE SCORE KEEPER (Host increments after timer starts) -->
+            <div class="score-dock" aria-label="Live Score Keeper">
+                <div class="score-top-row">
+                    <div class="score-label-group">
+                        <h3>🎯 சரியான பதில்கள் / Words Guessed</h3>
+                        <p id="score-helper-text">🔒 கடிகாரத்தைத் தொடங்கியதும் எண்ணிக்கையை உயர்த்தலாம் (Start timer to score)</p>
+                    </div>
+
+                    <div class="score-stepper">
+                        <button id="btn-score-minus" class="step-btn" onclick="changeScore(-1)" disabled aria-label="Decrease Score">−</button>
+                        <div class="score-readout">
+                            <span id="score-val" class="big-num">0</span>
+                            <span class="max-num">/ 5</span>
+                        </div>
+                        <button id="btn-score-plus" class="step-btn plus" onclick="changeScore(1)" disabled aria-label="Increase Score">+</button>
+                    </div>
+                </div>
+
+                <!-- 5 Visual Word Slots -->
+                <div id="word-stars-bar" class="word-stars-bar">
+                    <div class="word-star-slot">⭐ 1</div>
+                    <div class="word-star-slot">⭐ 2</div>
+                    <div class="word-star-slot">⭐ 3</div>
+                    <div class="word-star-slot">⭐ 4</div>
+                    <div class="word-star-slot">⭐ 5</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT PANEL: LIVE TOP TEAMS LEADERBOARD -->
+        <section class="panel">
+            <div class="panel-title">
+                <h2>🏆 முன்னணி அணிகள் (Top Teams)</h2>
+            </div>
+            <p style="font-size: 0.85rem; color: #fed7aa; font-weight: 700; margin-bottom: 14px;">
+                Ranked by Words Found (High ➔ Low), then Fastest Time Taken ⏱️
+            </p>
+
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+
+            <div class="leaderboard-footer">
+                <button id="clear-lb-btn" class="util-btn sound-off" onclick="clearLeaderboard()">
+                    🗑️ அழி (Clear)
+                </button>
+                <button class="next-card-btn" onclick="openManualSaveModal()">
+                    ➕ அணியைச் சேர் (Add Team)
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONFETTI CANVAS -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- RULES QUICK PEEK SLIDE-OVER DRAWER -->
+    <div id="rules-drawer" class="drawer-backdrop" onclick="if(event.target===this) closeRulesDrawer()">
+        <div class="drawer-panel">
+            <button class="close-x" onclick="closeRulesDrawer()">✕</button>
+            <h2 style="color: var(--gold-bright); font-size: 1.6rem; font-weight: 900; margin-bottom: 6px;">
+                📜 விளையாட்டு விதிகள்
+            </h2>
+            <p style="color: #fed7aa; font-weight: 700; margin-bottom: 20px; font-size: 0.95rem;">
+                Quick Peek — How to Play
+            </p>
+
+            <div class="rule-item">
+                <span class="rule-icon">🎧</span>
+                <div>
+                    <h4>1. Player 1 wears headphones with music</h4>
+                    <p>விளையாட்டாளர் 1 இசையுடன் ஹெட்போன் அணிந்து காதை மூடிக்கொள்ள வேண்டும்.</p>
+                </div>
+            </div>
+
+            <div class="rule-item">
+                <span class="rule-icon">🃏</span>
+                <div>
+                    <h4>2. Player 2 reads words from the physical card</h4>
+                    <p>விளையாட்டாளர் 2 கொடுக்கப்பட்ட அட்டையில் உள்ள 5 தமிழ்ச் சொற்களைத் தெளிவாக உதட்டசைவில் படிப்பார்.</p>
+                </div>
+            </div>
+
+            <div class="rule-item" style="border-color: rgba(239, 68, 68, 0.7); background: rgba(127, 29, 29, 0.35);">
+                <span class="rule-icon">🤫</span>
+                <div>
+                    <h4 style="color: #fca5a5;">3. Speak in a low voice! NO SHOUTING!</h4>
+                    <p style="color: #fee2e2;">மெதுவான குரலில் பேசுங்கள்! சத்தம் போடாதே! 5 சொற்களும் முடிந்ததும் அல்லது நேரம் முடிந்ததும் அணி முன்னணிப் பட்டியலில் சேர்க்கப்படும்.</p>
+                </div>
+            </div>
+
+            <button class="next-card-btn" style="width: 100%; padding: 14px; margin-top: 10px; font-size: 1.05rem;" onclick="closeRulesDrawer()">
+                👍 புரிந்தது! விளையாடலாம் (Got It!)
+            </button>
+        </div>
+    </div>
+
+    <!-- ROUND COMPLETE / TIME'S UP — ADD TO LEADERBOARD MODAL -->
+    <div id="timesup-modal" class="overlay-backdrop">
+        <div class="modal-card">
+            <button class="close-x" onclick="closeTimesUpModal()">✕</button>
+            <div id="timesup-emoji" style="text-align: center; font-size: 3.5rem; margin-bottom: 6px;">🎺🎉</div>
+            <h2 id="timesup-heading" class="timesup-title">TIME'S UP! / நேரம் முடிந்தது!</h2>
+            <p id="timesup-summary" class="timesup-sub">சரியான பதில்கள்: 0 / 5 • நேரம்: 60.0s</p>
+
+            <form onsubmit="event.preventDefault(); saveCurrentTeam();">
+                <div class="form-group">
+                    <label for="team-name-input">👨‍👩‍👧 அணி பெயர் (Parent-Kid Team Name)</label>
+                    <input id="team-name-input" type="text" placeholder="எ.கா: கவின் & அம்மா / Kavin & Mom" maxlength="40" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;">
+                    <button type="submit" class="ctrl-btn btn-start" style="padding: 14px;">
+                        <span>🏆 பட்டியலில் சேர் (Save)</span>
+                    </button>
+                    <button type="button" class="ctrl-btn btn-pause" style="padding: 14px;" onclick="closeTimesUpModal(); resetTimer();">
+                        <span>🔄 அடுத்த அணி (Skip)</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ================= 1. GAME STATE ================= */
+        const MAX_WORDS = 5;
+        const STORAGE_KEY = "tamil_lip_reader_top_teams_v2";
+
+        let totalSeconds = 60;
+        let remainingMs = 60000;
+        let lastTickTime = null;
+        let lastBeepedSecond = null;
+        let timerInterval = null;
+
+        let isRunning = false;
+        let roundStarted = false;
+        let roundFinished = false;
+        let score = 0;
+        let soundEnabled = true;
+
+        /* ================= 2. WEB AUDIO SYNTHESIZER (100% OFFLINE) ================= */
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playClick() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(280, now + 0.06);
+            gain.gain.setValueAtTime(0.18, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.07);
+        }
+
+        function playWordGuessedSound() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime;
+            [587.33, 880].forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + idx * 0.08);
+                osc.stop(now + idx * 0.08 + 0.24);
+            });
+        }
+
+        function playTickSound(isUrgent) {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "square";
+            osc.frequency.setValueAtTime(isUrgent ? 980 : 720, now);
+            gain.gain.setValueAtTime(0.16, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.09);
+        }
+
+        function playShushAlert() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime;
+            [440, 330].forEach((f, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(f, now + i * 0.12);
+                gain.gain.setValueAtTime(0.14, now + i * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.12 + 0.11);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + i * 0.12);
+                osc.stop(now + i * 0.12 + 0.12);
+            });
+        }
+
+        /* Triumphant Ariyaram / Cine-Horn / Carnival Alarm */
+        function playCineHornAlarm() {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            const now = ctx.currentTime;
+            const fanfare = [
+                { freq: 523.25, start: 0.0, dur: 0.16 },
+                { freq: 659.25, start: 0.16, dur: 0.16 },
+                { freq: 783.99, start: 0.32, dur: 0.18 },
+                { freq: 1046.5, start: 0.52, dur: 0.65 }
+            ];
+            fanfare.forEach(n => {
+                const osc = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sawtooth";
+                osc2.type = "triangle";
+                osc.frequency.setValueAtTime(n.freq, now + n.start);
+                osc2.frequency.setValueAtTime(n.freq * 0.5, now + n.start);
+                gain.gain.setValueAtTime(0.22, now + n.start);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + n.start + n.dur);
+                osc.connect(gain);
+                osc2.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now + n.start);
+                osc2.start(now + n.start);
+                osc.stop(now + n.start + n.dur + 0.02);
+                osc2.stop(now + n.start + n.dur + 0.02);
+            });
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById("sound-toggle-btn");
+            const icon = document.getElementById("sound-icon");
+            const label = document.getElementById("sound-label");
+            if (soundEnabled) {
+                btn.classList.remove("sound-off");
+                icon.textContent = "🔊";
+                label.textContent = "ஒலி: ON";
+                playClick();
+            } else {
+                btn.classList.add("sound-off");
+                icon.textContent = "🔇";
+                label.textContent = "ஒலி: OFF";
+            }
+        }
+
+        function triggerShoutingWarning() {
+            const banner = document.getElementById("no-shouting-banner");
+            banner.classList.remove("flash-alert");
+            void banner.offsetWidth;
+            banner.classList.add("flash-alert");
+            playShushAlert();
+        }
+
+        /* ================= 3. CIRCULAR TIMER LOGIC ================= */
+        const RING_RADIUS = 112;
+        const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+        const progressRing = document.getElementById("progress-ring");
+        progressRing.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
+
+        function formatClock(ms) {
+            const totalCeilSec = Math.ceil(ms / 1000);
+            const m = Math.floor(totalCeilSec / 60);
+            const s = totalCeilSec % 60;
+            return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function getElapsedSeconds() {
+            const elapsedMs = Math.max(0, totalSeconds * 1000 - remainingMs);
+            return Math.round(elapsedMs / 100) / 10; // 0.1s precision for clean tie-breaking
+        }
+
+        function formatElapsed(sec) {
+            return `${sec.toFixed(1)}s`;
+        }
+
+        function updateTimerUI() {
+            const digits = document.getElementById("clock-digits");
+            const wrapper = document.getElementById("clock-wrapper");
+            const pill = document.getElementById("clock-status-pill");
+
+            digits.textContent = formatClock(remainingMs);
+
+            const totalMs = totalSeconds * 1000;
+            const ratio = totalMs > 0 ? Math.max(0, remainingMs / totalMs) : 0;
+            progressRing.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - ratio);
+
+            const displaySec = Math.ceil(remainingMs / 1000);
+
+            if (displaySec <= 10 && remainingMs > 0 && isRunning) {
+                wrapper.classList.add("urgent");
+                progressRing.style.stroke = "url(#crimsonGradient)";
+                pill.textContent = "⚡ விரைவாக! HURRY!";
+            } else if (remainingMs <= 0) {
+                wrapper.classList.add("urgent");
+                progressRing.style.stroke = "url(#crimsonGradient)";
+                pill.textContent = "🔔 நேரம் முடிந்தது!";
+            } else if (score >= MAX_WORDS) {
+                wrapper.classList.remove("urgent");
+                progressRing.style.stroke = "url(#goldGradient)";
+                pill.textContent = "🌟 5/5 முடிந்தது! COMPLETE!";
+            } else {
+                wrapper.classList.remove("urgent");
+                progressRing.style.stroke = "url(#goldGradient)";
+                pill.textContent = isRunning ? "🔥 விளையாட்டு நடக்கிறது • LIVE" : (roundStarted ? "⏸️ இடைநிறுத்தம் • PAUSED" : "தயார் • READY");
+            }
+
+            document.getElementById("btn-start").disabled = isRunning || remainingMs <= 0 || roundFinished;
+            document.getElementById("btn-pause").disabled = !isRunning;
+
+            updateScoreUI();
+        }
+
+        function setPresetTime(sec) {
+            playClick();
+            if (isRunning) return;
+            totalSeconds = sec;
+            remainingMs = sec * 1000;
+            roundStarted = false;
+            roundFinished = false;
+            score = 0;
+            document.getElementById("preset-60").classList.toggle("active", sec === 60);
+            document.getElementById("preset-90").classList.toggle("active", sec === 90);
+            updateTimerUI();
+        }
+
+        function adjustTime(delta) {
+            playClick();
+            if (isRunning || roundStarted) return;
+            const next = Math.max(10, Math.min(300, totalSeconds + delta));
+            totalSeconds = next;
+            remainingMs = next * 1000;
+            document.getElementById("preset-60").classList.toggle("active", next === 60);
+            document.getElementById("preset-90").classList.toggle("active", next === 90);
+            updateTimerUI();
+        }
+
+        function startTimer() {
+            if (isRunning || remainingMs <= 0 || roundFinished) return;
+            playClick();
+            isRunning = true;
+            roundStarted = true;
+            lastTickTime = performance.now();
+            lastBeepedSecond = Math.ceil(remainingMs / 1000);
+            updateTimerUI();
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                const now = performance.now();
+                const delta = now - lastTickTime;
+                lastTickTime = now;
+                remainingMs = Math.max(0, remainingMs - delta);
+
+                const currentSec = Math.ceil(remainingMs / 1000);
+                if (currentSec !== lastBeepedSecond && currentSec <= 10 && currentSec > 0) {
+                    lastBeepedSecond = currentSec;
+                    if (document.getElementById("tick-toggle").checked) {
+                        playTickSound(currentSec <= 3);
+                    }
+                }
+
+                updateTimerUI();
+
+                if (remainingMs <= 0) {
+                    finishRound("timeout");
+                }
+            }, 100);
+        }
+
+        function pauseTimer(silent = false) {
+            if (!silent) playClick();
+            clearInterval(timerInterval);
+            isRunning = false;
+            updateTimerUI();
+        }
+
+        function resetTimer() {
+            playClick();
+            clearInterval(timerInterval);
+            isRunning = false;
+            roundStarted = false;
+            roundFinished = false;
+            remainingMs = totalSeconds * 1000;
+            score = 0;
+            updateTimerUI();
+        }
+
+        function finishRound(reason) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            roundFinished = true;
+            updateTimerUI();
+
+            playCineHornAlarm();
+            startConfetti();
+
+            const elapsed = getElapsedSeconds();
+            const heading = document.getElementById("timesup-heading");
+            const emoji = document.getElementById("timesup-emoji");
+            const summary = document.getElementById("timesup-summary");
+
+            if (reason === "all_words") {
+                emoji.textContent = "🏆🌟🎉";
+                heading.textContent = "ALL 5 WORDS FOUND! / வெற்றி!";
+                summary.textContent = `சரியான பதில்கள்: ${score} / ${MAX_WORDS} • எடுத்த நேரம்: ${formatElapsed(elapsed)}`;
+            } else {
+                emoji.textContent = "🎺⏰🎉";
+                heading.textContent = "TIME'S UP! / நேரம் முடிந்தது!";
+                summary.textContent = `சரியான பதில்கள்: ${score} / ${MAX_WORDS} • எடுத்த நேரம்: ${formatElapsed(elapsed)}`;
+            }
+
+            document.getElementById("timesup-modal").classList.add("open");
+            setTimeout(() => document.getElementById("team-name-input").focus(), 100);
+        }
+
+        function openManualSaveModal() {
+            playClick();
+            pauseTimer(true);
+            const elapsed = getElapsedSeconds();
+            document.getElementById("timesup-emoji").textContent = "🏅";
+            document.getElementById("timesup-heading").textContent = "அணியைப் பட்டியலில் சேர்";
+            document.getElementById("timesup-summary").textContent =
+                `சரியான பதில்கள்: ${score} / ${MAX_WORDS} • எடுத்த நேரம்: ${formatElapsed(elapsed)}`;
+            document.getElementById("timesup-modal").classList.add("open");
+            setTimeout(() => document.getElementById("team-name-input").focus(), 100);
+        }
+
+        function closeTimesUpModal() {
+            playClick();
+            stopConfetti();
+            document.getElementById("timesup-modal").classList.remove("open");
+        }
+
+        /* ================= 4. LIVE FOUND WORD COUNTER ================= */
+        function changeScore(delta) {
+            if (!roundStarted || roundFinished) return;
+            const next = Math.max(0, Math.min(MAX_WORDS, score + delta));
+            if (next === score) return;
+
+            score = next;
+            if (delta > 0) {
+                playWordGuessedSound();
+            } else {
+                playClick();
+            }
+            updateScoreUI();
+
+            // Auto-complete round when all 5 words are found!
+            if (score === MAX_WORDS) {
+                finishRound("all_words");
+            }
+        }
+
+        function updateScoreUI() {
+            document.getElementById("score-val").textContent = score;
+
+            const canScore = roundStarted && !roundFinished;
+            document.getElementById("btn-score-plus").disabled = !canScore || score >= MAX_WORDS;
+            document.getElementById("btn-score-minus").disabled = !canScore || score <= 0;
+
+            const helper = document.getElementById("score-helper-text");
+            if (!roundStarted) {
+                helper.textContent = "🔒 கடிகாரத்தைத் தொடங்கியதும் எண்ணிக்கையை உயர்த்தலாம் (Start timer to increment)";
+            } else if (roundFinished) {
+                helper.textContent = "🏁 சுற்று முடிந்தது! அணியை முன்னணிப் பட்டியலில் சேர்க்கவும்.";
+            } else {
+                helper.textContent = "✅ சொல் சரியாகக் கணித்ததும் [+] பொத்தானை அழுத்தவும்! (5/5 stops clock)";
+            }
+
+            const slots = document.querySelectorAll("#word-stars-bar .word-star-slot");
+            slots.forEach((slot, idx) => {
+                if (idx < score) {
+                    slot.classList.add("found");
+                    slot.textContent = `✅ சொல் ${idx + 1}`;
+                } else {
+                    slot.classList.remove("found");
+                    slot.textContent = `⭐ ${idx + 1}`;
+                }
+            });
+        }
+
+        /* ================= 5. TOP TEAMS LEADERBOARD (SAFE OFFLINE + IN-MEMORY FALLBACK) ================= */
+        let teamsList = [];
+        let clearConfirmTimeout = null;
+        let awaitingClearConfirm = false;
+
+        function loadTeams() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) teamsList = parsed;
+                }
+            } catch {
+                // Sandboxed iframe / private mode fallback: keep in-memory teamsList
+            }
+        }
+
+        function persistTeams() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(teamsList));
+            } catch {
+                // Ignore storage quota / sandbox restrictions; in-memory teamsList remains active
+            }
+        }
+
+        function saveCurrentTeam() {
+            const nameInput = document.getElementById("team-name-input");
+            const name = nameInput.value.trim() || "Carnival Team";
+            const timeTaken = getElapsedSeconds();
+
+            teamsList.push({
+                name,
+                score,
+                timeTaken,
+                savedAt: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            });
+
+            // Rank by: 1) Most words found (descending), 2) Fastest time taken (ascending)
+            teamsList.sort((a, b) => b.score - a.score || a.timeTaken - b.timeTaken);
+            teamsList = teamsList.slice(0, 50);
+            persistTeams();
+
+            nameInput.value = "";
+            closeTimesUpModal();
+            renderLeaderboard();
+            resetTimer();
+        }
+
+        function renderLeaderboard() {
+            const container = document.getElementById("leaderboard-list");
+
+            if (teamsList.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 36px 16px; color: var(--text-muted); font-weight: 700; background: rgba(7,11,30,0.5); border-radius: 16px; border: 1px dashed rgba(251,191,36,0.3);">
+                        🎪 இன்னும் அணிகள் பதிவு செய்யப்படவில்லை.<br>
+                        <span style="font-size: 0.85rem; color: #94a3b8;">Finish a round to rank the first team!</span>
+                    </div>
+                `;
+                return;
+            }
+
+            const medals = ["🥇", "🥈", "🥉"];
+            container.innerHTML = teamsList.map((t, idx) => `
+                <div class="team-row ${idx === 0 ? "top-1" : ""}">
+                    <div class="team-rank">${medals[idx] || `#${idx + 1}`}</div>
+                    <div>
+                        <div class="team-name">${escapeHtml(t.name)}</div>
+                        <div class="team-meta">🕒 ${t.savedAt}</div>
+                    </div>
+                    <div class="team-score-pill">
+                        ${t.score} / ${MAX_WORDS} ⭐
+                        <span class="team-time-sub">⏱️ ${Number(t.timeTaken).toFixed(1)}s</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function clearLeaderboard() {
+            playClick();
+            const btn = document.getElementById("clear-lb-btn");
+            if (!awaitingClearConfirm) {
+                awaitingClearConfirm = true;
+                btn.textContent = "⚠️ உறுதி செய்? (Tap Again)";
+                clearTimeout(clearConfirmTimeout);
+                clearConfirmTimeout = setTimeout(() => {
+                    awaitingClearConfirm = false;
+                    btn.textContent = "🗑️ அழி (Clear)";
+                }, 3000);
+                return;
+            }
+            clearTimeout(clearConfirmTimeout);
+            awaitingClearConfirm = false;
+            btn.textContent = "🗑️ அழி (Clear)";
+            teamsList = [];
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch {
+                // Ignore in sandboxed iframe
+            }
+            renderLeaderboard();
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[m]));
+        }
+
+        /* ================= 6. RULES DRAWER ================= */
+        function openRulesDrawer() {
+            playClick();
+            document.getElementById("rules-drawer").classList.add("open");
+        }
+        function closeRulesDrawer() {
+            playClick();
+            document.getElementById("rules-drawer").classList.remove("open");
+        }
+
+        /* ================= 7. OFFLINE CANVAS CONFETTI ================= */
+        let confettiAnimId = null;
+        function startConfetti() {
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ["#fbbf24", "#f97316", "#ef4444", "#10b981", "#38bdf8", "#fde047"];
+            const pieces = Array.from({ length: 130 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * -canvas.height,
+                w: Math.random() * 10 + 6,
+                h: Math.random() * 6 + 4,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: Math.random() * 3.5 + 2.5,
+                vx: (Math.random() - 0.5) * 2.5,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.18
+            }));
+
+            function frame() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                pieces.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.rot += p.vrot;
+                    if (p.y > canvas.height + 20) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                });
+                confettiAnimId = requestAnimationFrame(frame);
+            }
+            stopConfetti();
+            confettiAnimId = requestAnimationFrame(frame);
+        }
+
+        function stopConfetti() {
+            if (confettiAnimId) {
+                cancelAnimationFrame(confettiAnimId);
+                confettiAnimId = null;
+            }
+            const canvas = document.getElementById("confetti-canvas");
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        /* ================= 8. INIT ================= */
+        loadTeams();
+        renderLeaderboard();
+        updateTimerUI();
+    </script>
+</body>
+</html>
