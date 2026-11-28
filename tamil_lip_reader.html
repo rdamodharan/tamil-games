@@ -31,6 +31,10 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            height: 100%;
+        }
+
         body {
             font-family: 'Noto Sans Tamil', 'Latha', 'Tamil Sangam MN', 'Segoe UI', system-ui, -apple-system, sans-serif;
             background:
@@ -39,10 +43,11 @@
                 radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.14), transparent 50%),
                 linear-gradient(160deg, #060919 0%, #0d1430 50%, #150e28 100%);
             color: var(--text-main);
-            min-height: 100vh;
+            height: 100vh;
+            height: 100dvh;
             display: flex;
             flex-direction: column;
-            overflow-x: hidden;
+            overflow: hidden;
         }
 
         /* Festive Carnival Marquee Bulbs Strip */
@@ -50,14 +55,15 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 6px 10px;
+            padding: 4px 10px;
             background: linear-gradient(90deg, #7f1d1d, #991b1b, #b45309, #991b1b, #7f1d1d);
             border-bottom: 2px solid var(--gold);
             overflow: hidden;
+            flex-shrink: 0;
         }
         .bulb {
-            width: 12px;
-            height: 12px;
+            width: 9px;
+            height: 9px;
             border-radius: 50%;
             background: var(--gold-bright);
             box-shadow: 0 0 10px var(--gold-bright), 0 0 18px var(--marigold);
@@ -80,22 +86,21 @@
         /* Header */
         header {
             background: linear-gradient(180deg, rgba(17, 25, 54, 0.96) 0%, rgba(11, 16, 38, 0.92) 100%);
-            border-bottom: 3px solid var(--amber);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
-            position: sticky;
-            top: 0;
+            border-bottom: 2px solid var(--amber);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5);
+            flex-shrink: 0;
             z-index: 30;
         }
 
         .header-inner {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 0 auto;
-            padding: 12px 18px;
+            padding: 7px 18px;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
         .brand-group {
@@ -108,14 +113,14 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 10px 14px;
-            border-radius: 14px;
+            padding: 7px 12px;
+            border-radius: 12px;
             background: var(--navy-elevated);
             border: 2px solid rgba(251, 191, 36, 0.35);
             color: var(--gold-bright);
             text-decoration: none;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             transition: transform 0.15s ease, background 0.15s ease;
         }
         .home-btn:hover {
@@ -124,7 +129,7 @@
         }
 
         .title-block h1 {
-            font-size: clamp(1.4rem, 3.2vw, 2.35rem);
+            font-size: clamp(1.15rem, 2.3vw, 1.85rem);
             font-weight: 900;
             letter-spacing: 0.01em;
             background: linear-gradient(90deg, #fde047 0%, #fbbf24 45%, #fb923c 100%);
@@ -132,10 +137,10 @@
             background-clip: text;
             color: transparent;
             text-shadow: 0 2px 18px rgba(251, 191, 36, 0.25);
-            line-height: 1.2;
+            line-height: 1.15;
         }
         .title-block p {
-            font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+            font-size: clamp(0.68rem, 1.1vw, 0.84rem);
             color: #fed7aa;
             font-weight: 700;
             letter-spacing: 0.04em;
@@ -145,21 +150,21 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
         }
 
         .util-btn {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 10px 15px;
-            border-radius: 14px;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 12px;
             border: 2px solid var(--border-gold);
             background: linear-gradient(180deg, #1e2c5c 0%, #131c3d 100%);
             color: var(--cream);
             font-weight: 800;
-            font-size: 0.92rem;
+            font-size: 0.85rem;
             cursor: pointer;
             transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -182,17 +187,17 @@
             border-bottom: 2px solid var(--gold);
             color: #fff;
             text-align: center;
-            padding: 9px 16px;
+            padding: 5px 14px;
             font-weight: 900;
-            font-size: clamp(0.95rem, 2vw, 1.2rem);
-            letter-spacing: 0.05em;
+            font-size: clamp(0.82rem, 1.5vw, 1.05rem);
+            letter-spacing: 0.04em;
             cursor: pointer;
             user-select: none;
             transition: background 0.15s ease, transform 0.1s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 10px;
         }
         .no-shouting-banner:hover,
         .no-shouting-banner.flash-alert {
@@ -205,68 +210,90 @@
             50% { background-color: #ff0000; transform: scale(1.015); box-shadow: 0 0 36px rgba(255, 0, 0, 0.95); }
         }
 
-        /* Main Layout: Big Timer Stage + Live Leaderboard */
+        /* Main Layout: Big Timer Stage + Live Leaderboard (Fits Viewport) */
         main {
             flex: 1;
-            max-width: 1320px;
+            min-height: 0;
+            max-width: 1360px;
             width: 100%;
             margin: 0 auto;
-            padding: 20px 18px 24px;
+            padding: clamp(10px, 1.6vh, 18px) 18px;
             display: grid;
             grid-template-columns: 1.35fr 0.85fr;
-            gap: 22px;
-            align-items: start;
-        }
-
-        @media (max-width: 980px) {
-            main {
-                grid-template-columns: 1fr;
-            }
+            gap: clamp(14px, 1.8vw, 22px);
+            align-items: stretch;
+            overflow: hidden;
         }
 
         .panel {
             background: linear-gradient(180deg, rgba(22, 32, 68, 0.92) 0%, rgba(13, 20, 46, 0.96) 100%);
             border: 2px solid var(--border-gold);
-            border-radius: 26px;
-            padding: 22px;
+            border-radius: 22px;
+            padding: clamp(12px, 1.8vh, 20px) clamp(14px, 1.8vw, 22px);
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .stage-panel {
+            justify-content: space-between;
         }
 
         .panel-title {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 16px;
+            gap: 8px;
+            margin-bottom: clamp(6px, 1vh, 12px);
             flex-wrap: wrap;
+            flex-shrink: 0;
         }
         .panel-title h2 {
-            font-size: 1.25rem;
+            font-size: clamp(1rem, 1.8vh, 1.25rem);
             font-weight: 900;
             color: var(--gold-bright);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+        }
+        .active-team-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            color: #6ee7b7;
+            font-size: clamp(0.75rem, 1.25vh, 0.88rem);
+            font-weight: 800;
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         /* ================= TIMER PANEL ================= */
         .timer-presets {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 16px;
+            gap: 6px;
+            justify-content: flex-end;
+            align-items: center;
         }
 
         .preset-btn {
-            padding: 10px 16px;
-            border-radius: 14px;
+            padding: clamp(5px, 0.9vh, 8px) clamp(10px, 1.2vw, 14px);
+            border-radius: 11px;
             border: 2px solid rgba(251, 191, 36, 0.35);
             background: rgba(15, 23, 42, 0.75);
             color: var(--cream);
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: clamp(0.78rem, 1.3vh, 0.9rem);
             cursor: pointer;
             transition: all 0.15s ease;
         }
@@ -278,16 +305,16 @@
             background: linear-gradient(135deg, var(--amber), var(--marigold));
             color: #111827;
             border-color: var(--gold-bright);
-            box-shadow: 0 0 16px rgba(245, 158, 11, 0.5);
+            box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
         }
         .adjust-btn {
-            padding: 10px 16px;
-            border-radius: 14px;
+            padding: clamp(5px, 0.9vh, 8px) clamp(9px, 1.1vw, 13px);
+            border-radius: 11px;
             border: 2px solid rgba(249, 115, 22, 0.5);
             background: rgba(249, 115, 22, 0.15);
             color: #fdba74;
             font-weight: 900;
-            font-size: 0.95rem;
+            font-size: clamp(0.78rem, 1.3vh, 0.9rem);
             cursor: pointer;
             transition: transform 0.1s ease, background 0.15s ease;
         }
@@ -301,12 +328,13 @@
         /* Big Circular Timer */
         .clock-wrapper {
             position: relative;
-            width: min(350px, 78vw);
-            height: min(350px, 78vw);
-            margin: 8px auto 16px;
+            width: clamp(165px, 31vh, 300px);
+            height: clamp(165px, 31vh, 300px);
+            margin: clamp(2px, 0.8vh, 8px) auto;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .clock-svg {
@@ -351,7 +379,7 @@
         }
 
         .clock-digits {
-            font-size: clamp(3.8rem, 9vw, 5.4rem);
+            font-size: clamp(2.4rem, 5.8vh, 4.6rem);
             font-weight: 900;
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.03em;
@@ -365,10 +393,10 @@
         }
 
         .clock-status-pill {
-            margin-top: 10px;
-            padding: 5px 14px;
+            margin-top: clamp(4px, 0.9vh, 10px);
+            padding: 3px 11px;
             border-radius: 999px;
-            font-size: 0.85rem;
+            font-size: clamp(0.68rem, 1.2vh, 0.85rem);
             font-weight: 800;
             background: rgba(251, 191, 36, 0.15);
             border: 1px solid rgba(251, 191, 36, 0.4);
@@ -380,11 +408,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            margin-bottom: 18px;
-            font-size: 0.92rem;
+            gap: 8px;
+            margin: clamp(2px, 0.6vh, 6px) 0 clamp(6px, 1.1vh, 12px);
+            font-size: clamp(0.78rem, 1.3vh, 0.9rem);
             font-weight: 700;
             color: var(--text-muted);
+            flex-shrink: 0;
         }
         .tick-toggle-row label {
             display: inline-flex;
@@ -392,13 +421,13 @@
             gap: 8px;
             cursor: pointer;
             background: rgba(15, 23, 42, 0.65);
-            padding: 8px 14px;
-            border-radius: 12px;
+            padding: 5px 12px;
+            border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.12);
         }
         .tick-toggle-row input {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             accent-color: var(--amber);
             cursor: pointer;
         }
@@ -407,29 +436,30 @@
         .timer-controls {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
         .ctrl-btn {
-            padding: 16px 10px;
-            border-radius: 18px;
+            padding: clamp(10px, 1.5vh, 15px) 10px;
+            border-radius: 15px;
             border: none;
             font-weight: 900;
-            font-size: 1.05rem;
+            font-size: clamp(0.86rem, 1.5vh, 1.05rem);
             cursor: pointer;
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 7px;
             transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
         }
         .ctrl-btn .icon {
-            font-size: 1.7rem;
+            font-size: clamp(1.15rem, 2vh, 1.45rem);
         }
         .ctrl-btn:hover:not(:disabled) {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             filter: brightness(1.08);
         }
         .ctrl-btn:active:not(:disabled) {
@@ -458,12 +488,13 @@
 
         /* ================= LIVE SCORE KEEPER DOCK ================= */
         .score-dock {
-            margin-top: 20px;
+            margin-top: clamp(8px, 1.4vh, 16px);
             background: linear-gradient(90deg, #1b1038 0%, #27164c 50%, #1b1038 100%);
-            border: 3px solid var(--gold);
-            border-radius: 22px;
-            padding: 18px 20px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(251, 191, 36, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: clamp(10px, 1.5vh, 16px) clamp(12px, 1.5vw, 18px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(251, 191, 36, 0.18);
+            flex-shrink: 0;
         }
 
         .score-top-row {
@@ -471,16 +502,16 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 10px;
         }
 
         .score-label-group h3 {
-            font-size: clamp(1.05rem, 2vw, 1.3rem);
+            font-size: clamp(0.95rem, 1.7vh, 1.2rem);
             font-weight: 900;
             color: var(--gold-bright);
         }
         .score-label-group p {
-            font-size: 0.85rem;
+            font-size: clamp(0.74rem, 1.2vh, 0.84rem);
             color: #fed7aa;
             font-weight: 700;
             margin-top: 2px;
@@ -489,29 +520,29 @@
         .score-stepper {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 10px;
         }
 
         .step-btn {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
+            width: clamp(44px, 6.2vh, 58px);
+            height: clamp(44px, 6.2vh, 58px);
+            border-radius: 14px;
             border: 2px solid var(--gold);
             background: linear-gradient(135deg, #dc2626, #b91c1c);
             color: #fff;
-            font-size: 2.2rem;
+            font-size: clamp(1.5rem, 2.8vh, 2rem);
             font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform 0.1s ease, filter 0.15s ease, opacity 0.2s ease;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
         }
         .step-btn.plus {
             background: linear-gradient(135deg, #10b981, #047857);
             border-color: #6ee7b7;
-            width: 76px;
+            width: clamp(54px, 7.4vh, 70px);
         }
         .step-btn:hover:not(:disabled) {
             filter: brightness(1.12);
@@ -525,21 +556,21 @@
         }
 
         .score-readout {
-            min-width: 112px;
+            min-width: 94px;
             text-align: center;
             background: rgba(7, 11, 30, 0.92);
             border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 8px 14px;
+            border-radius: 14px;
+            padding: clamp(4px, 0.8vh, 8px) 12px;
         }
         .score-readout .big-num {
-            font-size: 2.6rem;
+            font-size: clamp(1.75rem, 3.6vh, 2.4rem);
             font-weight: 900;
             color: var(--gold-bright);
             line-height: 1;
         }
         .score-readout .max-num {
-            font-size: 1.05rem;
+            font-size: clamp(0.9rem, 1.5vh, 1.05rem);
             color: var(--text-muted);
             font-weight: 800;
         }
@@ -548,17 +579,17 @@
         .word-stars-bar {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-            margin-top: 14px;
+            gap: 8px;
+            margin-top: clamp(8px, 1.2vh, 12px);
         }
         .word-star-slot {
-            padding: 10px 6px;
-            border-radius: 14px;
+            padding: clamp(6px, 1vh, 9px) 4px;
+            border-radius: 11px;
             border: 2px dashed rgba(251, 191, 36, 0.35);
             background: rgba(7, 11, 30, 0.6);
             text-align: center;
             font-weight: 900;
-            font-size: 0.9rem;
+            font-size: clamp(0.76rem, 1.3vh, 0.88rem);
             color: rgba(255, 255, 255, 0.45);
             transition: all 0.2s ease;
         }
@@ -567,47 +598,79 @@
             border-color: #34d399;
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.35), rgba(5, 150, 105, 0.45));
             color: #ecfdf5;
-            box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
-            transform: scale(1.03);
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.45);
+            transform: scale(1.02);
         }
 
         /* ================= LEADERBOARD PANEL ================= */
+        .leaderboard-sub {
+            font-size: clamp(0.75rem, 1.2vh, 0.85rem);
+            color: #fed7aa;
+            font-weight: 700;
+            margin-bottom: clamp(8px, 1.2vh, 12px);
+            flex-shrink: 0;
+        }
+
         .leaderboard-list {
+            flex: 1;
+            min-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            max-height: 540px;
+            gap: 8px;
             overflow-y: auto;
             padding-right: 4px;
         }
 
         .team-row {
             display: grid;
-            grid-template-columns: 42px 1fr auto;
-            gap: 12px;
+            grid-template-columns: 36px 1fr auto auto;
+            gap: 10px;
             align-items: center;
             background: rgba(7, 11, 30, 0.8);
             border: 1px solid rgba(251, 191, 36, 0.3);
-            border-radius: 16px;
-            padding: 12px 14px;
+            border-radius: 14px;
+            padding: 10px 12px;
             transition: transform 0.15s ease;
+            flex-shrink: 0;
+        }
+        .team-delete-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            background: rgba(127, 29, 29, 0.35);
+            color: #fca5a5;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+        }
+        .team-delete-btn:hover {
+            background: rgba(220, 38, 38, 0.65);
+            border-color: #f87171;
+            color: #fff;
+        }
+        .team-delete-btn:active {
+            transform: scale(0.92);
         }
         .team-row.top-1 {
             border: 2px solid var(--gold-bright);
             background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(7, 11, 30, 0.88));
         }
         .team-rank {
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             font-weight: 900;
             text-align: center;
         }
         .team-name {
             font-weight: 900;
             color: #fff;
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
         .team-meta {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: #cbd5e1;
             margin-top: 2px;
         }
@@ -615,15 +678,15 @@
             background: linear-gradient(135deg, var(--amber), var(--marigold));
             color: #111827;
             font-weight: 900;
-            padding: 7px 12px;
-            border-radius: 12px;
+            padding: 6px 11px;
+            border-radius: 11px;
             text-align: right;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             white-space: nowrap;
         }
         .team-time-sub {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
             color: #451a03;
         }
@@ -632,9 +695,32 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 16px;
+            margin-top: clamp(8px, 1.2vh, 14px);
             gap: 10px;
             flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        /* Fallback to normal vertical scroll only on narrow stacked portrait or ultra-short screens */
+        @media (max-width: 900px), (max-height: 539px) {
+            body {
+                height: auto;
+                min-height: 100vh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            main {
+                grid-template-columns: 1fr;
+                overflow: visible;
+                align-items: start;
+            }
+            .panel {
+                height: auto;
+                overflow: visible;
+            }
+            .leaderboard-list {
+                max-height: 360px;
+            }
         }
 
         /* ================= MODALS & SLIDE DRAWER ================= */
@@ -865,21 +951,23 @@
     <!-- Main Arcade Booth Area -->
     <main>
         <!-- LEFT / MAIN STAGE: GAME TIMER + LIVE FOUND WORD COUNTER -->
-        <section class="panel">
+        <section class="panel stage-panel">
             <div class="panel-title">
-                <h2>⏱️ விளையாட்டு கடிகாரம் (Game Timer)</h2>
-            </div>
-
-            <!-- Presets & +/- 10s -->
-            <div class="timer-presets">
-                <button id="preset-60" class="preset-btn active" onclick="setPresetTime(60)">
-                    1 நிமிடம் / 1 Min
-                </button>
-                <button id="preset-90" class="preset-btn" onclick="setPresetTime(90)">
-                    90 நொடிகள் / 90 Sec
-                </button>
-                <button class="adjust-btn" onclick="adjustTime(-10)">-10s</button>
-                <button class="adjust-btn" onclick="adjustTime(10)">+10s</button>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <h2>⏱️ விளையாட்டு கடிகாரம் (Game Timer)</h2>
+                    <span id="active-team-badge" class="active-team-badge" style="display: none;"></span>
+                </div>
+                <!-- Presets & +/- 10s -->
+                <div class="timer-presets">
+                    <button id="preset-60" class="preset-btn active" onclick="setPresetTime(60)">
+                        1 நிமிடம் / 1m
+                    </button>
+                    <button id="preset-90" class="preset-btn" onclick="setPresetTime(90)">
+                        90 நொடிகள் / 90s
+                    </button>
+                    <button class="adjust-btn" onclick="adjustTime(-10)">-10s</button>
+                    <button class="adjust-btn" onclick="adjustTime(10)">+10s</button>
+                </div>
             </div>
 
             <!-- Big Circular Progress Timer -->
@@ -960,11 +1048,11 @@
         </section>
 
         <!-- RIGHT PANEL: LIVE TOP TEAMS LEADERBOARD -->
-        <section class="panel">
+        <section class="panel leaderboard-panel">
             <div class="panel-title">
                 <h2>🏆 முன்னணி அணிகள் (Top Teams)</h2>
             </div>
-            <p style="font-size: 0.85rem; color: #fed7aa; font-weight: 700; margin-bottom: 14px;">
+            <p class="leaderboard-sub">
                 Ranked by Words Found (High ➔ Low), then Fastest Time Taken ⏱️
             </p>
 
@@ -973,9 +1061,6 @@
             <div class="leaderboard-footer">
                 <button id="clear-lb-btn" class="util-btn sound-off" onclick="clearLeaderboard()">
                     🗑️ அழி (Clear)
-                </button>
-                <button class="next-card-btn" onclick="openManualSaveModal()">
-                    ➕ அணியைச் சேர் (Add Team)
                 </button>
             </div>
         </section>
@@ -1025,6 +1110,32 @@
         </div>
     </div>
 
+    <!-- START ROUND — ENTER TEAM NAME MODAL -->
+    <div id="start-team-modal" class="overlay-backdrop" onclick="if(event.target===this) closeStartTeamModal()">
+        <div class="modal-card">
+            <button class="close-x" onclick="closeStartTeamModal()">✕</button>
+            <div style="text-align: center; font-size: 3rem; margin-bottom: 6px;">🎪🎧</div>
+            <h2 class="timesup-title">அணி பெயர் / Team Name</h2>
+            <p class="timesup-sub">விளையாட்டைத் தொடங்க அணி பெயரை உள்ளிடவும்</p>
+
+            <form onsubmit="event.preventDefault(); confirmStartWithTeam();">
+                <div class="form-group">
+                    <label for="start-team-name-input">👨‍👩‍👧 அணி பெயர் (Parent-Kid Team Name)</label>
+                    <input id="start-team-name-input" type="text" placeholder="எ.கா: கவின் & அம்மா / Kavin & Mom" maxlength="40" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px;">
+                    <button type="submit" class="ctrl-btn btn-start" style="padding: 14px;">
+                        <span>▶️ தொடங்கு (Start)</span>
+                    </button>
+                    <button type="button" class="ctrl-btn btn-reset" style="padding: 14px;" onclick="closeStartTeamModal()">
+                        <span>✕ ரத்து (Cancel)</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ROUND COMPLETE / TIME'S UP — ADD TO LEADERBOARD MODAL -->
     <div id="timesup-modal" class="overlay-backdrop">
         <div class="modal-card">
@@ -1065,6 +1176,7 @@
         let isRunning = false;
         let roundStarted = false;
         let roundFinished = false;
+        let currentTeamName = "";
         let score = 0;
         let soundEnabled = true;
 
@@ -1265,6 +1377,43 @@
             updateScoreUI();
         }
 
+        function updateActiveTeamBadge() {
+            const badge = document.getElementById("active-team-badge");
+            if (currentTeamName) {
+                badge.textContent = `👥 ${currentTeamName}`;
+                badge.style.display = "inline-flex";
+            } else {
+                badge.textContent = "";
+                badge.style.display = "none";
+            }
+        }
+
+        function openStartTeamModal() {
+            playClick();
+            const input = document.getElementById("start-team-name-input");
+            input.value = "";
+            document.getElementById("start-team-modal").classList.add("open");
+            setTimeout(() => input.focus(), 100);
+        }
+
+        function closeStartTeamModal() {
+            playClick();
+            document.getElementById("start-team-modal").classList.remove("open");
+        }
+
+        function confirmStartWithTeam() {
+            const input = document.getElementById("start-team-name-input");
+            const name = input.value.trim();
+            if (!name) {
+                input.focus();
+                return;
+            }
+            currentTeamName = name;
+            updateActiveTeamBadge();
+            document.getElementById("start-team-modal").classList.remove("open");
+            startTimer();
+        }
+
         function setPresetTime(sec) {
             playClick();
             if (isRunning) return;
@@ -1272,7 +1421,9 @@
             remainingMs = sec * 1000;
             roundStarted = false;
             roundFinished = false;
+            currentTeamName = "";
             score = 0;
+            updateActiveTeamBadge();
             document.getElementById("preset-60").classList.toggle("active", sec === 60);
             document.getElementById("preset-90").classList.toggle("active", sec === 90);
             updateTimerUI();
@@ -1291,6 +1442,10 @@
 
         function startTimer() {
             if (isRunning || remainingMs <= 0 || roundFinished) return;
+            if (!roundStarted && !currentTeamName) {
+                openStartTeamModal();
+                return;
+            }
             playClick();
             isRunning = true;
             roundStarted = true;
@@ -1334,8 +1489,10 @@
             isRunning = false;
             roundStarted = false;
             roundFinished = false;
+            currentTeamName = "";
             remainingMs = totalSeconds * 1000;
             score = 0;
+            updateActiveTeamBadge();
             updateTimerUI();
         }
 
@@ -1352,6 +1509,8 @@
             const heading = document.getElementById("timesup-heading");
             const emoji = document.getElementById("timesup-emoji");
             const summary = document.getElementById("timesup-summary");
+            const nameInput = document.getElementById("team-name-input");
+            nameInput.value = currentTeamName || "";
 
             if (reason === "all_words") {
                 emoji.textContent = "🏆🌟🎉";
@@ -1364,19 +1523,7 @@
             }
 
             document.getElementById("timesup-modal").classList.add("open");
-            setTimeout(() => document.getElementById("team-name-input").focus(), 100);
-        }
-
-        function openManualSaveModal() {
-            playClick();
-            pauseTimer(true);
-            const elapsed = getElapsedSeconds();
-            document.getElementById("timesup-emoji").textContent = "🏅";
-            document.getElementById("timesup-heading").textContent = "அணியைப் பட்டியலில் சேர்";
-            document.getElementById("timesup-summary").textContent =
-                `சரியான பதில்கள்: ${score} / ${MAX_WORDS} • எடுத்த நேரம்: ${formatElapsed(elapsed)}`;
-            document.getElementById("timesup-modal").classList.add("open");
-            setTimeout(() => document.getElementById("team-name-input").focus(), 100);
+            setTimeout(() => nameInput.focus(), 100);
         }
 
         function closeTimesUpModal() {
@@ -1506,8 +1653,17 @@
                         ${t.score} / ${MAX_WORDS} ⭐
                         <span class="team-time-sub">⏱️ ${Number(t.timeTaken).toFixed(1)}s</span>
                     </div>
+                    <button class="team-delete-btn" onclick="deleteTeam(${idx})" title="அணியை நீக்கு (Delete Team)" aria-label="Delete ${escapeHtml(t.name)}">🗑️</button>
                 </div>
             `).join("");
+        }
+
+        function deleteTeam(index) {
+            if (index < 0 || index >= teamsList.length) return;
+            playClick();
+            teamsList.splice(index, 1);
+            persistTeams();
+            renderLeaderboard();
         }
 
         function clearLeaderboard() {
